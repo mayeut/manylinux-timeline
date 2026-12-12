@@ -81,21 +81,24 @@ def parse_version(files: list[dict[str, str]]) -> tuple[date, str, str]:
             except ValueError:
                 skip_warning = filename.startswith(
                     (
-                        "pyswEOS-0",
+                        "asammdf-8.8.6-2-2cp310-",
+                        "colesbury_c_extension-0.0.1-nogil39",
                         "coremltools-0",
                         "gm-3.0.11",
-                        "colesbury_c_extension-0.0.1-nogil39",
                         "pyarmor.mini-1.",
-                        "simplex_solver-3.0.18-37-",
-                        "voxec-0.4.1-cp$mm-",
                         "pyarmor_mini-2.0-",
+                        "pyswEOS-0",
+                        "simplex_solver-3.0.18-37-",
                         "simplex_solver-3.1.0-39-",
+                        "simplex_solver-3.2.0-39-",
+                        "test_python_tag_wheel-0.1.0-none",
+                        "voxec-0.4.1-cp$mm-",
                     ),
                 )
                 # free-threading in python rather than abi
                 skip_warning = skip_warning or (
                     python in {"cp313t", "cp314t", "cp315t"}
-                    and filename.startswith(("picobuild", "pyvoy", "turboapi"))
+                    and filename.startswith(("austin_dist", "picobuild", "pyvoy", "turboapi"))
                 )
                 if not skip_warning:
                     _LOGGER.warning('ignoring python "%s" for wheel "%s"', python, filename)
@@ -105,13 +108,14 @@ def parse_version(files: list[dict[str, str]]) -> tuple[date, str, str]:
                 # minor is missing
                 skip_warning = filename.startswith(
                     (
-                        "mxlite_sdk-0.2.3-",
+                        "matxscript-1.8.0a0-cp3-",
                         "mesh_to_depth-0.1.1-",
+                        "mxlite_sdk-0.2.3-",
                         "pyarmor.mini-1.",
                         "pyarmor_mini-3.0-cp3-",
+                        "pyarmor_mini-3.1-cp3-",
                         "pyomexmeta-1.2.3-",
                         "pyswEOS-0",
-                        "matxscript-1.8.0a0-cp3-",
                         "simplex_solver-3.0.",
                     ),
                 )
@@ -123,6 +127,8 @@ def parse_version(files: list[dict[str, str]]) -> tuple[date, str, str]:
                 if metadata.abi != "none":
                     skip_warning = filename.startswith(
                         (
+                            "200000-201.0.0-",
+                            "200000-202.0.0-",
                             "enzyme_jax-0.0.4-",
                             "kring-0.0.1-",
                             "pyffmpeg-2.2.",
